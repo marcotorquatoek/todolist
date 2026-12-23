@@ -13,15 +13,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --font:'Figtree',-apple-system,sans-serif;--title-w:800;--title-stretch:100%;--title-track:-.02em;
-    --bg:#f3f4f6;--surface:#fff;--sunken:#e9ebef;--line:#e3e5ea;--text:#191b20;--text2:#626773;
+    --font:'Figtree',-apple-system,sans-serif;--title-w:700;--title-stretch:100%;--title-track:-.02em;
+    --bg:#f3f4f6;--surface:#fff;--sunken:#e9ebef;--line:#e3e5ea;--text:#50555f;--text2:#6e7480;
     --accent:#ff6d00;--on-accent:#231000;--link:#b34700;--tint:#ffeedf;
     --ok:#1f8a4c;--ok-tint:#def3e5;--danger:#c62f1b;
     --r:18px;--r-s:12px;--bw:0px;--shadow:0 1px 2px rgba(20,24,35,.05),0 6px 18px rgba(20,24,35,.05);
     --cov-s:78%;--cov-l:88%;--cov-s2:80%;--cov-l2:78%;
   }
   [data-theme="dark"]{
-    --bg:#111216;--surface:#1c1e24;--sunken:#292c34;--line:#2d3038;--text:#f1f2f5;--text2:#a0a5b1;
+    --bg:#111216;--surface:#1c1e24;--sunken:#292c34;--line:#2d3038;--text:#c8ccd5;--text2:#9499a5;
     --link:#ff9a4d;--tint:#3a2412;--ok:#5fd08c;--ok-tint:#173524;--danger:#ff8370;--shadow:none;
     --cov-s:45%;--cov-l:28%;--cov-s2:50%;--cov-l2:36%;
   }
@@ -67,7 +67,7 @@
   #page-main .prog p{font-size:13px;margin-bottom:5px;}
   #page-main .bar{height:6px;}
   .prog p{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--text2);margin-bottom:8px;}
-  .prog b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;}
+  .prog b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;}
   .bar{height:8px;border-radius:9px;background:var(--sunken);overflow:hidden;}
   .bar i{display:block;height:100%;border-radius:9px;background:var(--accent);}
 
@@ -75,7 +75,7 @@
   .section{margin-bottom:12px;}
   .sh{display:flex;align-items:center;margin:0 0 2px 4px;}
   .sh .ib{height:36px;}
-  .sh h2{flex:1;min-width:0;font-size:17px;font-weight:700;font-stretch:var(--title-stretch);line-height:1.25;}
+  .sh h2{flex:1;min-width:0;font-size:17px;font-weight:600;font-stretch:var(--title-stretch);line-height:1.25;}
   .sh h2 small{font-size:14px;font-weight:500;color:var(--text2);font-variant-numeric:tabular-nums;margin-left:4px;white-space:nowrap;}
   .sh .ib svg{width:19px;height:19px;}
   .card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);border:var(--bw) solid var(--line);overflow:hidden;}
@@ -89,7 +89,7 @@
   .row:active{background:var(--sunken);}
   .tx{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;font-weight:500;line-height:1.25;}
   .tx small{display:block;font-size:12px;font-weight:400;color:var(--text2);}
-  .tx .italic{font-style:italic;font-weight:700;}
+  .tx .italic{font-style:italic;font-weight:600;}
   .tx .underline{text-decoration:underline;text-underline-offset:3px;}
   .check{width:22px;height:22px;border-radius:7px;border:2px solid color-mix(in srgb,var(--text2) 55%,transparent);display:grid;place-items:center;flex-shrink:0;color:transparent;}
   .check svg{width:16px;height:16px;stroke-width:3.2;}
@@ -116,7 +116,7 @@
   .cover{width:76px;height:76px;border-radius:var(--r-s);background:linear-gradient(150deg,var(--cov),var(--cov2));display:grid;place-items:center;font-size:36px;font-weight:800;line-height:1;flex-shrink:0;}
   .pl-t{flex:1;min-width:0;display:block;overflow-wrap:anywhere;}
   .pl-n{display:block;font-size:14px;font-weight:600;color:var(--text2);}
-  .pl-s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:18px;font-weight:700;line-height:1.22;margin:2px 0 3px;}
+  .pl-s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:18px;font-weight:600;line-height:1.22;margin:2px 0 3px;}
   .pl-s.no{color:var(--text2);font-weight:500;}
   .pl-d{display:block;font-size:13px;color:var(--text2);}
   .pl-ok{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;color:var(--text2);text-align:center;white-space:nowrap;}
@@ -231,7 +231,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const VERSION = "v8.3";
+const VERSION = "v8.4";
 
 // ── DATI PREDEFINITI ──────────────────────────────────────────
 const defaultData = {
