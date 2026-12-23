@@ -51,6 +51,16 @@
   .back{margin-left:-12px;color:var(--link);}
   .ver{display:inline-block;vertical-align:middle;margin-left:4px;padding:3px 8px;border-radius:99px;background:var(--sunken);color:var(--text2);font-size:12px;font-weight:600;letter-spacing:0;line-height:1.2;}
 
+  #page-main .top{gap:0;}
+  #page-main .top .ib{width:40px;}
+  [data-sync]{position:relative;}
+  [data-sync]::after{content:'';position:absolute;right:6px;bottom:10px;width:10px;height:10px;border-radius:50%;background:#1fa855;border:2px solid var(--bg);}
+  [data-sync][data-st="off"]::after{display:none;}
+  [data-sync][data-st="err"]::after{background:var(--danger);}
+  [hidden]{display:none!important;}
+  .err{color:var(--danger)!important;font-weight:600;}
+  .stack{display:grid;gap:10px;}
+
   /* AVANZAMENTO */
   .prog{margin:4px 0 20px;}
   #page-main .prog{margin:0 0 10px;}
@@ -173,6 +183,7 @@
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 4 13.5"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 18 11.200 4 4 0 0 1 17.500 19z"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M18.400 5.600l-1.100 1.100M6.700 17.300l-1.100 1.100"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16L18 6M9.500 6H18v8.500"/></symbol>
@@ -206,10 +217,21 @@
   <div class="two"><button class="btn soft" data-close>Annulla</button><button class="btn warn" id="ask-ok">Svuota</button></div>
 </dialog>
 
+<dialog id="sheet-sync" aria-labelledby="sy-t">
+  <h3 id="sy-t">Sincronizzazione</h3><p id="sy-msg" role="status"></p>
+  <form id="sy-off" class="stack" autocomplete="off"><div class="f"><label for="sy-code">Codice personale</label><input id="sy-code" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"></div><button class="btn" id="sy-go">Collega</button></form>
+  <div id="sy-on" class="stack"><button class="btn" id="sy-now">Sincronizza ora</button><button class="btn txt" id="sy-out">Scollega questo browser</button></div>
+</dialog>
+
+<dialog id="sheet-pick" aria-labelledby="pk-t">
+  <h3 id="pk-t">Quali dati tengo?</h3><p>I dati online sono diversi da quelli di questo browser.</p>
+  <div class="stack"><button class="btn" id="pick-net">Quelli online</button><button class="btn soft" id="pick-loc">Quelli di questo browser</button><button class="btn txt" data-close>Annulla</button></div>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const VERSION = "v8.2";
+const VERSION = "v8.3";
 
 // ── DATI PREDEFINITI ──────────────────────────────────────────
 const defaultData = {
@@ -268,7 +290,7 @@ const defaultPlaylists = {
 
 // ── STATO (stesse chiavi di prima: i dati salvati restano) ────
 const load=(k,d)=>{ try{const s=localStorage.getItem(k);if(s)return JSON.parse(s);}catch(e){} return JSON.parse(JSON.stringify(d)); };
-const store=(k,v)=>{ try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));}catch(e){} };
+const store=(k,v)=>{ try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));}catch(e){} if(DATA_KEYS.includes(k)) syncSoon(); };
 let state=load('pulizia-v4',defaultData);
 let playlists=load('pulizia-pl-v4',defaultPlaylists);
 let pins=load('pulizia-pins',{p1:['',''],p2:['','']});
@@ -315,6 +337,7 @@ const NAMES={principali:'Principali',pulizia:'Pulizia',riordinare:'Da riordinare
 const PL={spotify:{t:'Playlist Spotify',app:'Spotify',url:'https://open.spotify.com/'},suno:{t:'Playlist SUNO',app:'SUNO',url:'https://suno.com/'}};
 const top_=(t,back,act='')=>`<header class="top">${back?`<button class="ib back" data-go="${back}" aria-label="Indietro">${ic('back')}</button>`:''}<h1>${t}</h1>${act}</header>`;
 const resetBtn=`<button class="ib" data-clearall aria-label="Svuota tutti i check">${ic('reset')}</button>`;
+const syncBtn=`<button class="ib" data-sync aria-label="Sincronizzazione">${ic('cloud')}</button>`;
 const styleBtn=`<button class="ib" data-theme-btn aria-label="Tema chiaro o scuro">${ic('moon')}</button>`;
 const sec=(k,ret,extra='')=>`<section class="section"><div class="sh"><h2>${NAMES[k]} <small id="n-${k}"></small></h2>
   <button class="ib" data-edit="${k}" data-ret="${ret}" aria-label="Modifica ${NAMES[k]}">${ic('edit')}</button>
@@ -322,7 +345,7 @@ const sec=(k,ret,extra='')=>`<section class="section"><div class="sh"><h2>${NAME
 const page=(id,html,on)=>`<div class="page${on?' active':''}" id="${id}"><div class="app">${html}</div></div>`;
 
 $('#pages').innerHTML=
-  page('page-main',top_(`Pulizia iPhone <small class="ver">${VERSION}</small>`,'',resetBtn+styleBtn)+
+  page('page-main',top_(`Pulizia iPhone <small class="ver">${VERSION}</small>`,'',syncBtn+resetBtn+styleBtn)+
     `<div class="prog"><p><span id="tot-t"></span><b id="tot-n"></b></p><div class="bar"><i id="tot-b"></i></div></div>`+
     sec('principali','page-main')+
     sec('pulizia','page-main',`<button class="adv" data-go="page-pulizia">${ic('phone')}<span>Pulizia avanzata</span>${ic('next')}</button>`)+
@@ -509,6 +532,7 @@ document.addEventListener('click',e=>{
   else if('clear' in d) ask('Svuota sezione',`Togliere tutti i check da “${NAMES[d.clear]}”?`,()=>{ wipe([d.clear]); showToast('Sezione svuotata'); });
   else if('clearall' in d) ask('Svuota tutto','Togliere i check da tutte le sezioni?',()=>{ wipe(Object.keys(state)); showToast('Tutto svuotato'); });
   else if('themeBtn' in d){ const k=root.dataset.theme!=='dark'; setTheme(k); store('pulizia-theme',k?'dark':'light'); }
+  else if('sync' in d){ paintSync(); $('#sheet-sync').showModal(); }
   else if('close' in d) b.closest('dialog').close();
   else if('pladd' in d) openPl(d.pladd,-1);
   else if('pl' in d) openPl(d.pl,+d.i);
@@ -538,6 +562,114 @@ function showToast(msg,undo){
 }
 
 renderAll();
+
+// ── SINCRONIZZAZIONE SUPABASE ─────────────────────────────────
+// Ogni voce è confrontata con l'ultima versione sincronizzata: le modifiche fatte su browser diversi si sommano.
+const DATA_KEYS=['pulizia-v4','pulizia-pl-v4','pulizia-pins'];
+let sync=load('pulizia-sync',{code:'',rev:0,base:null,at:null});
+let syncErr='', syncBusy=false, syncAgain=false, syncTimer;
+const saveSync=()=>store('pulizia-sync',sync);
+const canon=o=>JSON.stringify(Object.keys(o).sort().reduce((a,k)=>(a[k]=o[k],a),{}));
+function flat(s,p,n){
+  const m={};
+  [['s',s],['p',p]].forEach(([t,src])=>Object.keys(src).forEach(k=>{
+    m[`o|${t}|${k}`]=JSON.stringify(src[k].map(i=>i.id));
+    src[k].forEach(i=>m[`${t}|${k}|${i.id}`]=canon(i));
+  }));
+  Object.keys(n).forEach(k=>m['n|'+k]=JSON.stringify(n[k]));
+  return m;
+}
+function unflat(m){
+  const out={s:{},p:{},n:{}};
+  Object.keys(m).filter(k=>k.startsWith('o|')).forEach(o=>{
+    const [,t,k]=o.split('|'), pre=`${t}|${k}|`, ids=JSON.parse(m[o]);
+    Object.keys(m).forEach(x=>{ if(x.startsWith(pre)&&!ids.includes(x.slice(pre.length))) ids.push(x.slice(pre.length)); });
+    out[t][k]=ids.filter(i=>m[pre+i]).map(i=>JSON.parse(m[pre+i]));
+  });
+  Object.keys(m).filter(k=>k.startsWith('n|')).forEach(k=>out.n[k.slice(2)]=JSON.parse(m[k]));
+  return out;
+}
+const same=(a,b)=>canon(a)===canon(b);
+function merge(base,loc,rem){
+  const m={};
+  new Set([...Object.keys(base),...Object.keys(loc),...Object.keys(rem)]).forEach(k=>{
+    const v=loc[k]!==base[k]?loc[k]:rem[k]; if(v!==undefined) m[k]=v;
+  });
+  return m;
+}
+const localFlat=()=>flat(state,playlists,pins);
+const uiBusy=()=>!!document.querySelector('dialog[open]:not(#sheet-sync)')||$('#page-edit').classList.contains('active')||!!document.activeElement?.dataset?.pin;
+function applyData(m){
+  const o=unflat(m); state=o.s; playlists=o.p; pins=o.n;
+  Object.values(playlists).forEach(a=>a.forEach(norm));
+  [state,playlists,pins].forEach((v,i)=>{ try{localStorage.setItem(DATA_KEYS[i],JSON.stringify(v));}catch(e){} });
+  renderAll();
+}
+async function rpc(data,rev,code=sync.code){
+  const p=SUPA_PROJECTS[0]; let r; // zdwzombpaixkcryfpkxg
+  try{ r=await fetch(p.url+'/rest/v1/rpc/pulizia_sync',{method:'POST',headers:{apikey:p.key,Authorization:'Bearer '+p.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,p_data:data,p_rev:rev})}); }
+  catch(e){ throw Error('Nessuna connessione'); }
+  if(r.status===404) throw Error('Manca la tabella: esegui prima lo script SQL');
+  if(!r.ok) throw Error('Supabase non risponde ('+r.status+')');
+  const j=await r.json(); if(j.error) throw Error('Codice errato');
+  return j;
+}
+async function syncNow(){
+  if(!sync.code) return;
+  if(syncBusy){ syncAgain=true; return; }
+  if(uiBusy()) return;
+  syncBusy=true; const code=sync.code; paintSync();
+  try{
+    let r=await rpc(null,null), ok=false;
+    for(let n=0;n<5;n++){
+      if(sync.code!==code||uiBusy()) return;
+      const rem=r.data||{}, loc=localFlat();
+      const o=unflat(merge(sync.base||{},loc,rem)), m=flat(o.s,o.p,o.n);
+      if(!same(m,loc)) applyData(m);
+      sync.base=rem; sync.rev=r.rev; saveSync();
+      if(same(m,rem)){ ok=true; break; }
+      r=await rpc(m,r.rev);
+      if(sync.code!==code) return;
+      if(r.ok){ sync.base=m; sync.rev=r.rev; ok=true; break; }
+    }
+    if(ok){ sync.at=new Date().toISOString(); syncErr=''; saveSync(); } else syncAgain=true;
+  }catch(e){ syncErr=e.message; }
+  finally{ syncBusy=false; paintSync(); if(syncAgain){ syncAgain=false; syncSoon(); } }
+}
+function syncSoon(){ if(!sync.code)return; clearTimeout(syncTimer); syncTimer=setTimeout(syncNow,700); }
+
+function paintSync(){
+  const on=!!sync.code;
+  $$('[data-sync]').forEach(b=>b.dataset.st=!on?'off':syncErr?'err':'ok');
+  $('#sy-off').hidden=on; $('#sy-on').hidden=!on;
+  $('#sy-msg').textContent=syncErr||(!on?'Inserisci il codice per avere gli stessi dati su tutti i browser.':sync.at?'Ultima sincronizzazione: '+fmt(sync.at):'Sincronizzazione in corso…');
+  $('#sy-msg').classList.toggle('err',!!syncErr);
+}
+async function connect(code){
+  const b=$('#sy-go'); b.disabled=true; syncErr='';
+  try{
+    const r=await rpc(null,null,code);
+    const link=base=>{ sync={code,rev:r.rev,base,at:null}; saveSync(); paintSync(); $('#sheet-sync').close(); syncNow().then(()=>showToast(syncErr||'Sincronizzato')); };
+    if(!r.data||same(r.data,localFlat())) link(r.data||{});
+    else{ // primo collegamento con dati diversi: decide l'utente
+      $('#sheet-sync').close(); $('#sheet-pick').showModal();
+      $('#pick-net').onclick=()=>{ $('#sheet-pick').close(); applyData(r.data); link(r.data); };
+      $('#pick-loc').onclick=()=>{ $('#sheet-pick').close(); link(r.data); };
+    }
+  }catch(e){ syncErr=e.message; paintSync(); syncErr=''; }
+  b.disabled=false;
+}
+$('#sy-off').addEventListener('submit',e=>{ e.preventDefault(); const c=$('#sy-code').value.trim().toLowerCase(); if(c) connect(c); });
+$('#sy-now').onclick=()=>syncNow();
+$('#sy-out').onclick=()=>{ sync={code:'',rev:0,base:null,at:null}; syncErr=''; saveSync(); paintSync(); };
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncNow(); });
+addEventListener('focus',()=>syncNow()); addEventListener('online',()=>syncNow());
+document.addEventListener('focusout',()=>syncSoon());
+$$('dialog').forEach(d=>d.addEventListener('close',syncSoon));
+setInterval(()=>{ if(!document.hidden) syncNow(); },20000);
+paintSync();
+
+syncNow();
 </script>
 </body>
 </html>
