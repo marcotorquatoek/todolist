@@ -2,372 +2,216 @@
 <html lang="it" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pulizia">
+<meta name="theme-color" content="#f3f4f6">
 <link rel="apple-touch-icon" href="logo.png">
 <title>Pulizia iPhone</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:#f5f5f5;--surface:#fff;--surface2:#fafafa;--border:#e0e0e0;
-    --text:#212121;--text2:#757575;--accent:#FF6D00;--accent2:#FF3D00;--check:#43A047;
-    --shadow:0 2px 8px rgba(0,0,0,.08);--shadow2:0 4px 16px rgba(0,0,0,.12);--radius:12px;
+  :root{
+    --font:'Figtree',-apple-system,sans-serif;--title-w:800;--title-stretch:100%;--title-track:-.02em;
+    --bg:#f3f4f6;--surface:#fff;--sunken:#e9ebef;--line:#e3e5ea;--text:#191b20;--text2:#626773;
+    --accent:#ff6d00;--on-accent:#231000;--link:#b34700;--tint:#ffeedf;
+    --ok:#1f8a4c;--ok-tint:#def3e5;--danger:#c62f1b;
+    --r:18px;--r-s:12px;--bw:0px;--shadow:0 1px 2px rgba(20,24,35,.05),0 6px 18px rgba(20,24,35,.05);
+    --cov-s:78%;--cov-l:88%;--cov-s2:80%;--cov-l2:78%;
   }
   [data-theme="dark"]{
-    --bg:#121212;--surface:#1e1e1e;--surface2:#2a2a2a;--border:#333;
-    --text:#eee;--text2:#9e9e9e;
-    --shadow:0 2px 8px rgba(0,0,0,.4);--shadow2:0 4px 16px rgba(0,0,0,.5);
+    --bg:#111216;--surface:#1c1e24;--sunken:#292c34;--line:#2d3038;--text:#f1f2f5;--text2:#a0a5b1;
+    --link:#ff9a4d;--tint:#3a2412;--ok:#5fd08c;--ok-tint:#173524;--danger:#ff8370;--shadow:none;
+    --cov-s:45%;--cov-l:28%;--cov-s2:50%;--cov-l2:36%;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s;}
-  .app{max-width:480px;margin:0 auto;padding:16px;}
-
-  /* HEADER */
-  .header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 20px;position:sticky;top:0;background:var(--bg);z-index:10;}
-  .header-title{font-size:20px;font-weight:700;letter-spacing:.5px;}
-  .version-badge{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--text2);background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:2px 8px;}
-  .header-actions{display:flex;gap:6px;align-items:center;}
-  .icon-btn{background:var(--surface);border:1px solid var(--border);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);transition:all .2s;}
-  .icon-btn:hover{background:var(--surface2);color:var(--text);}
-  .icon-btn.danger:hover{background:#ffeee8;color:var(--accent2);border-color:var(--accent2);}
-  .icon-btn .material-icons{font-size:20px;}
-
-  /* SECTIONS */
-  .section{margin-bottom:24px;}
-  .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-  .section-title{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;}
-  .section-actions{display:flex;gap:6px;}
-  .action-btn{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--text2);background:none;border:1px solid var(--border);cursor:pointer;padding:3px 8px;border-radius:6px;transition:all .2s;font-family:'Roboto',sans-serif;}
-  .action-btn.edit-btn:hover{color:var(--accent);border-color:var(--accent);}
-  .action-btn.clear-btn:hover{color:var(--accent2);border-color:var(--accent2);}
-  .action-btn .material-icons{font-size:13px;}
-
-  /* CARD */
-  .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border);}
-
-  /* TODO ITEM */
-  .todo-item{display:flex;align-items:flex-start;padding:13px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s;gap:10px;user-select:none;}
-  .todo-item:last-child{border-bottom:none;}
-  .todo-item:hover{background:var(--surface2);}
-  .todo-item:active{background:var(--border);}
-  .checkbox{width:20px;height:20px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s;margin-top:1px;pointer-events:none;}
-  .checkbox.checked{background:var(--check);border-color:var(--check);}
-  .checkbox .material-icons{font-size:14px;color:white;display:none;}
-  .checkbox.checked .material-icons{display:block;}
-  .todo-content{flex:1;min-width:0;pointer-events:none;}
-  .todo-label{font-size:14px;font-weight:400;color:var(--text);word-break:break-word;line-height:1.4;}
-  .todo-label.italic{font-style:italic;}
-  .todo-label.underline{text-decoration:underline;}
-  .todo-label.link-style{color:var(--accent);}
-  .checked-info{font-family:'Roboto Mono',monospace;font-size:10px;color:var(--check);margin-top:3px;display:none;}
-  .todo-item.is-checked .todo-label{color:var(--text2);text-decoration:line-through;}
-  .todo-item.is-checked .checked-info{display:block;}
-  .nav-arrow{color:var(--text2);font-size:18px;flex-shrink:0;pointer-events:none;margin-top:1px;}
-
-  /* LINK CARD */
-  .link-card{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;cursor:pointer;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:10px;transition:all .2s;gap:8px;}
-  .link-card:hover{box-shadow:var(--shadow2);transform:translateY(-1px);}
-  .link-card-left{display:flex;align-items:center;gap:10px;}
-  .link-icon{font-size:22px;}
-  .link-label{font-size:14px;font-weight:500;color:var(--accent);}
-  .link-card .material-icons{color:var(--text2);font-size:20px;}
-
-  /* PAGES */
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{background:var(--bg);}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;line-height:1.35;}
+  button,input{font:inherit;color:inherit;}
+  button{background:none;border:none;cursor:pointer;text-align:left;touch-action:manipulation;}
+  input{font-size:16px;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block;}
+  .app{max-width:480px;margin:0 auto;padding:0 16px calc(48px + env(safe-area-inset-bottom));}
   .page{display:none;}
   .page.active{display:block;}
-  .back-btn{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--accent);background:none;border:none;cursor:pointer;padding:6px 0;font-family:'Roboto',sans-serif;}
-  .back-btn .material-icons{font-size:18px;}
+  @media (prefers-reduced-motion:no-preference){
+    .page.active{animation:in .22s ease-out;}
+    @keyframes in{from{opacity:0;transform:translateY(6px)}}
+    .bar i,.check,.pl-ok{transition:all .2s;}
+  }
 
-  /* EDIT PAGE */
-  .edit-section-label{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--text2);text-transform:uppercase;margin-bottom:8px;padding-left:2px;}
-  .edit-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
-  .edit-row{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);}
-  .edit-input{flex:1;background:transparent;border:none;outline:none;font-family:'Roboto',sans-serif;font-size:14px;color:var(--text);padding:0;}
-  .edit-input:focus{color:var(--accent);}
-  .delete-btn{background:none;border:none;cursor:pointer;color:var(--text2);display:flex;align-items:center;padding:2px;border-radius:4px;transition:color .2s;}
-  .delete-btn:hover{color:var(--accent2);}
-  .delete-btn .material-icons{font-size:18px;}
-  .add-new-row{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1.5px dashed var(--border);border-radius:10px;padding:10px 12px;margin-bottom:16px;}
-  .add-new-input{flex:1;background:transparent;border:none;outline:none;font-family:'Roboto',sans-serif;font-size:14px;color:var(--text);padding:0;}
-  .add-new-input::placeholder{color:var(--text2);}
-  .add-new-btn{background:var(--accent);color:white;border:none;cursor:pointer;border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;transition:opacity .2s;flex-shrink:0;}
-  .add-new-btn:hover{opacity:.85;}
-  .add-new-btn .material-icons{font-size:18px;}
-  .save-edit-btn{width:100%;padding:13px;background:var(--accent);color:white;border:none;cursor:pointer;border-radius:var(--radius);font-family:'Roboto',sans-serif;font-size:15px;font-weight:600;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
-  .save-edit-btn:hover{opacity:.88;}
-  .save-edit-btn .material-icons{font-size:18px;}
+  /* TESTATA */
+  .top{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;align-items:center;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;}
+  .top h1{flex:1;min-width:0;font-size:24px;font-weight:var(--title-w);font-stretch:var(--title-stretch);letter-spacing:var(--title-track);line-height:1.15;}
+  .page:not(#page-main) .top h1{font-size:20px;}
+  .ib{width:44px;height:44px;display:grid;place-items:center;color:var(--text2);border-radius:50%;flex-shrink:0;}
+  .ib:active{background:var(--sunken);}
+  .back{margin-left:-12px;color:var(--link);}
+  .foot{text-align:center;font-size:12px;color:var(--text2);padding-top:8px;}
 
-  /* PLAYLIST TABLE */
-  .pl-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.5px;padding:3px 10px;border-radius:99px;margin-bottom:16px;}
-  .pl-chip.spotify{background:#1DB954;color:white;}
-  .pl-chip.suno{background:#7c3aed;color:white;}
-  .playlist-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);}
-  .playlist-table th{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text2);background:var(--surface2);padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);}
-  .playlist-table th:first-child{width:42%;border-right:1px solid var(--border);}
-  .playlist-table td{padding:0;vertical-align:top;border-bottom:1px solid var(--border);}
-  .playlist-table tr:last-child td{border-bottom:none;}
-  .playlist-table td:first-child{border-right:1px solid var(--border);}
-  input, textarea, select { font-size: 16px !important; }
-  .pt-cell{width:100%;min-height:44px;padding:10px 12px;background:transparent;border:none;outline:none;font-family:'Roboto',sans-serif;font-size:13px;color:var(--text);resize:none;line-height:1.4;display:block;overflow:hidden;}
-  .pt-cell:focus{background:rgba(255,109,0,.06);color:var(--accent);}
-  .pt-row-actions{display:flex;justify-content:flex-end;padding:4px 6px;border-top:1px dashed var(--border);}
-  .pt-del{background:none;border:none;cursor:pointer;color:var(--text2);padding:2px 4px;border-radius:4px;}
-  .pt-del:hover{color:var(--accent2);}
-  .pt-del .material-icons{font-size:16px;}
-  .pt-add-row{display:flex;gap:8px;align-items:center;margin-top:12px;background:var(--surface2);border:1.5px dashed var(--border);border-radius:10px;padding:8px 12px;}
-  .pt-add-input{flex:1;background:transparent;border:none;outline:none;font-family:'Roboto',sans-serif;font-size:13px;color:var(--text);padding:0;}
-  .pt-add-input::placeholder{color:var(--text2);font-style:italic;}
-  .pt-add-btn{background:var(--accent);color:white;border:none;cursor:pointer;border-radius:6px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .pt-add-btn .material-icons{font-size:17px;}
-  .pt-save-btn{width:100%;margin-top:16px;padding:13px;background:var(--accent);color:white;border:none;cursor:pointer;border-radius:var(--radius);font-family:'Roboto',sans-serif;font-size:15px;font-weight:600;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
-  .pt-save-btn:hover{opacity:.88;}
-  .pt-save-btn .material-icons{font-size:18px;}
+  /* AVANZAMENTO */
+  .prog{margin:4px 0 20px;}
+  #page-main .prog{margin:0 0 10px;}
+  #page-main .prog p{font-size:13px;margin-bottom:5px;}
+  #page-main .bar{height:6px;}
+  .prog p{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--text2);margin-bottom:8px;}
+  .prog b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;}
+  .bar{height:8px;border-radius:9px;background:var(--sunken);overflow:hidden;}
+  .bar i{display:block;height:100%;border-radius:9px;background:var(--accent);}
 
-  /* PIN CODE WIDGET */
-  .pin-widget{display:flex;align-items:center;gap:4px;flex-shrink:0;pointer-events:all;}
-  .pin-box{width:28px;height:32px;border:1.5px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center;font-family:'Roboto Mono',monospace;font-size:15px;font-weight:500;color:var(--text);outline:none;padding:0;caret-color:var(--accent);}
-  .pin-box:focus{border-color:var(--accent);background:var(--surface);}
-  .pin-sep{font-size:16px;color:var(--text2);font-weight:300;line-height:1;user-select:none;}
+  /* SEZIONI */
+  .section{margin-bottom:12px;}
+  .sh{display:flex;align-items:center;margin:0 0 2px 4px;}
+  .sh .ib{height:36px;}
+  .sh h2{flex:1;min-width:0;font-size:17px;font-weight:700;font-stretch:var(--title-stretch);line-height:1.25;}
+  .sh h2 small{font-size:14px;font-weight:500;color:var(--text2);font-variant-numeric:tabular-nums;margin-left:4px;white-space:nowrap;}
+  .sh .ib svg{width:19px;height:19px;}
+  .card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);border:var(--bw) solid var(--line);overflow:hidden;}
+  .row{display:flex;align-items:center;min-height:38px;position:relative;padding-right:14px;}
+  .row+.row::before{content:'';position:absolute;top:0;left:46px;right:0;border-top:1px solid var(--line);}
+  .hit{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:7px 0 7px 14px;align-self:stretch;}
+  .hit.solo{flex:0 0 auto;padding-right:10px;}
+  .go{display:flex;align-items:center;gap:8px;flex:1;min-width:0;align-self:stretch;padding:7px 0;}
+  .go .tx{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:10px;}
+  .go>svg{color:var(--text2);width:18px;height:18px;}
+  .row:active{background:var(--sunken);}
+  .tx{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;font-weight:500;line-height:1.25;}
+  .tx small{display:block;font-size:12px;font-weight:400;color:var(--text2);}
+  .tx .italic{font-style:italic;font-weight:700;}
+  .tx .underline{text-decoration:underline;text-underline-offset:3px;}
+  .check{width:22px;height:22px;border-radius:7px;border:2px solid color-mix(in srgb,var(--text2) 55%,transparent);display:grid;place-items:center;flex-shrink:0;color:transparent;}
+  .check svg{width:16px;height:16px;stroke-width:3.2;}
+  .done .check{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .done .lb{color:var(--text2);text-decoration:line-through;}
+  .adv{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px;margin-bottom:6px;font-size:15px;background:var(--tint);color:var(--link);border-radius:var(--r);border:var(--bw) solid var(--line);font-weight:700;}
+  .adv span{flex:1;}
 
-  /* DIALOG */
-  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100;align-items:center;justify-content:center;}
-  .overlay.show{display:flex;}
-  .dialog{background:var(--surface);border-radius:16px;padding:24px;max-width:320px;width:90%;box-shadow:var(--shadow2);}
-  .dialog h3{font-size:16px;font-weight:600;margin-bottom:8px;}
-  .dialog p{font-size:13px;color:var(--text2);margin-bottom:20px;}
-  .dialog-actions{display:flex;gap:10px;justify-content:flex-end;}
-  .btn{padding:8px 18px;border-radius:8px;border:none;cursor:pointer;font-family:'Roboto',sans-serif;font-size:14px;font-weight:500;transition:all .2s;}
-  .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
-  .btn-danger{background:var(--accent2);color:white;}
-  .btn-ghost:hover{background:var(--border);}
-  .btn-danger:hover{opacity:.85;}
+  /* CASELLE GG/MM */
+  .pin{display:flex;align-items:center;gap:4px;color:var(--text2);margin-left:8px;}
+  .pin input{width:34px;height:30px;border:none;border-radius:8px;background:var(--sunken);text-align:center;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;}
 
-  /* TOAST */
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#323232;color:#fff;border-radius:8px;padding:10px 20px;font-size:13px;z-index:999;transition:transform .3s;pointer-events:none;white-space:nowrap;}
-  .toast.show{transform:translateX(-50%) translateY(0);}
+  /* PLAYLIST */
+  #page-playlist-spotify{--accent:#1ed760;--on-accent:#06240f;--ok:#0d7a35;--ok-tint:#d5f7e0;--link:#0d7a35;}
+  #page-playlist-suno{--accent:#7c3aed;--on-accent:#fff;--ok:#6426cf;--ok-tint:#eae0ff;--link:#6426cf;}
+  [data-theme="dark"] #page-playlist-spotify{--ok:#4be183;--ok-tint:#143b22;--link:#4be183;}
+  [data-theme="dark"] #page-playlist-suno{--accent:#a987ff;--on-accent:#1a0b3b;--ok:#c0a6ff;--ok-tint:#33235c;--link:#c0a6ff;}
+  .open{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;color:var(--link);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;}
+  .open svg{width:17px;height:17px;}
+  .pls{display:grid;gap:12px;}
+  .pl{--cov:hsl(var(--h) var(--cov-s) var(--cov-l));--cov2:hsl(calc(var(--h) + 18) var(--cov-s2) var(--cov-l2));background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);border:var(--bw) solid var(--line);display:flex;align-items:stretch;overflow:hidden;min-width:0;}
+  .pl-main{display:flex;gap:14px;flex:1;min-width:0;padding:12px 0 12px 12px;align-items:center;}
+  .pl-main:active{background:var(--sunken);}
+  .cover{width:76px;height:76px;border-radius:var(--r-s);background:linear-gradient(150deg,var(--cov),var(--cov2));display:grid;place-items:center;font-size:36px;font-weight:800;line-height:1;flex-shrink:0;}
+  .pl-t{flex:1;min-width:0;display:block;overflow-wrap:anywhere;}
+  .pl-n{display:block;font-size:14px;font-weight:600;color:var(--text2);}
+  .pl-s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:18px;font-weight:700;line-height:1.22;margin:2px 0 3px;}
+  .pl-s.no{color:var(--text2);font-weight:500;}
+  .pl-d{display:block;font-size:13px;color:var(--text2);}
+  .pl-ok{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;color:var(--text2);text-align:center;white-space:nowrap;}
+  .pl-ok .c{width:32px;height:32px;border-radius:50%;border:2px solid color-mix(in srgb,var(--text2) 50%,transparent);display:grid;place-items:center;color:transparent;}
+  .pl-ok .c svg{width:19px;height:19px;stroke-width:3;}
+  .pl-ok[aria-pressed="true"]{color:var(--ok);}
+  .pl-ok[aria-pressed="true"] .c{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:12px;border:2px dashed color-mix(in srgb,var(--text2) 45%,transparent);border-radius:var(--r);font-weight:700;color:var(--link);}
+
+
+
+  /* MODIFICA */
+  .er{display:flex;align-items:center;padding-left:16px;position:relative;}
+  .er+.er{border-top:max(1px,var(--bw)) solid var(--line);}
+  .er input{flex:1;min-width:0;height:52px;border:none;background:none;outline:none;}
+  .er:focus-within{background:var(--tint);}
+  .er .ib:hover{color:var(--danger);}
+  .er.new{margin-top:12px;background:var(--sunken);border-radius:var(--r);border:none;}
+  .er.new .ib{color:var(--link);}
+  ::placeholder{color:var(--text2);opacity:1;}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 18px;border-radius:min(var(--r),18px);font-weight:700;background:var(--accent);color:var(--on-accent);}
+  .btn.soft{background:var(--sunken);color:var(--text);}
+  .btn.warn{background:var(--danger);color:#fff;}
+  [data-theme="dark"] .btn.warn{color:#2b0800;}
+  .btn.txt{background:none;color:var(--danger);min-height:44px;}
+  .btn:active{opacity:.8;}
+
+  /* PANNELLI */
+  dialog{border:none;color:var(--text);background:var(--surface);position:fixed;margin:auto auto 0;width:100%;max-width:480px;max-height:88dvh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));bottom:var(--kb,0px);}
+  dialog::backdrop{background:rgba(8,10,18,.5);}
+  @media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .24s cubic-bezier(.2,.8,.3,1);}@keyframes up{from{transform:translateY(40%);opacity:.3}}}
+  dialog h3{font-size:20px;font-weight:var(--title-w);font-stretch:var(--title-stretch);margin-bottom:6px;}
+  dialog>p{color:var(--text2);margin-bottom:18px;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  #sheet-pl form{display:flex;flex-direction:column;gap:16px;margin-top:12px;}
+  .f>label,.f>.l{display:block;font-size:14px;font-weight:600;color:var(--text2);margin:0 0 6px 2px;}
+  .f>input{width:100%;height:52px;border:2px solid transparent;border-radius:var(--r-s);background:var(--sunken);padding:0 14px;font-weight:600;outline:none;}
+  .f>input:focus{border-color:var(--accent);}
+  .is-new .f-name{order:-1;}
+  .when{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;}
+  .chip{min-height:46px;border-radius:var(--r-s);background:var(--sunken);font-weight:600;text-align:center;position:relative;display:grid;place-items:center;overflow:hidden;}
+  .chip.on{background:var(--ok-tint);color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok);}
+  .chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
+  .chip:focus-within{outline:3px solid var(--accent);outline-offset:2px;}
+  .chip input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;}
+  .sw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;font-weight:600;padding:0 2px;}
+  .sw i{width:52px;height:32px;border-radius:32px;background:color-mix(in srgb,var(--text2) 45%,transparent);position:relative;transition:background .2s;}
+  .sw i::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s;}
+  .sw[aria-checked="true"] i{background:var(--accent);}
+  .sw[aria-checked="true"] i::after{transform:translateX(20px);}
+
+  .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,120px);visibility:hidden;background:#24262d;color:#fff;border-radius:14px;padding:4px 18px;min-height:48px;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;z-index:99;transition:transform .25s,visibility .25s;white-space:nowrap;}
+  .toast.show{transform:translate(-50%,0);visibility:visible;}
+  .toast button{color:#ffb27a;font-weight:700;min-height:44px;padding:0 4px;}
 </style>
 </head>
 <body>
 
-<!-- ===== MAIN ===== -->
-<div class="page active" id="page-main">
-  <div class="app">
-    <div class="header">
-      <div class="header-title">🌟 Pulizia iPhone</div>
-      <div class="header-actions">
-        <span class="version-badge">v4.0</span>
-        <button class="icon-btn danger" title="Svuota tutti i check" onclick="clearAll()">
-          <span class="material-icons">layers_clear</span>
-        </button>
-        <button class="icon-btn theme-toggle"><span class="material-icons theme-icon">dark_mode</span></button>
-      </div>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.5 19z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 4 13.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M18.400 5.600l-1.100 1.100M6.700 17.300l-1.100 1.100"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16L18 6M9.500 6H18v8.500"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 17.500h2"/></symbol>
+</svg>
 
-    <div class="section">
-      <div class="section-header">
-        <span class="section-title">Principali</span>
-        <div class="section-actions">
-          <button class="action-btn edit-btn" onclick="goToEdit('principali','page-main')"><span class="material-icons">edit</span> Modifica</button>
-          <button class="action-btn clear-btn" onclick="clearSection('principali')"><span class="material-icons">delete_sweep</span> Svuota</button>
-        </div>
-      </div>
-      <div class="card" id="list-principali"></div>
-    </div>
+<main id="pages"></main>
 
-    <div class="section">
-      <div class="section-header">
-        <span class="section-title">Pulizia</span>
-        <div class="section-actions">
-          <button class="action-btn edit-btn" onclick="goToEdit('pulizia','page-main')"><span class="material-icons">edit</span> Modifica</button>
-          <button class="action-btn clear-btn" onclick="clearSection('pulizia')"><span class="material-icons">delete_sweep</span> Svuota</button>
-        </div>
+<dialog id="sheet-pl" aria-labelledby="pl-title">
+  <h3 id="pl-title"></h3>
+  <form id="pl-form" autocomplete="off">
+    <div class="f"><label for="pl-song">Ultimo brano aggiunto</label><input id="pl-song" placeholder="Titolo e artista" enterkeyhint="done"></div>
+    <div class="f"><span class="l">Aggiunto il</span>
+      <div class="when">
+        <button type="button" class="chip" data-day="0">Oggi</button>
+        <button type="button" class="chip" data-day="1">Ieri</button>
+        <div class="chip" id="chip-date"><span></span><input type="date" id="pl-date" aria-label="Scegli una data"></div>
       </div>
-      <div class="link-card" onclick="goTo('page-pulizia')">
-        <div class="link-card-left"><span class="link-icon">🧼</span><span class="link-label">(clicca per pulizia avanzata)</span></div>
-        <span class="material-icons">chevron_right</span>
-      </div>
-      <div class="card" id="list-pulizia"></div>
     </div>
+    <button type="button" class="sw" id="pl-done" role="switch"><span>Playlist a posto</span><i></i></button>
+    <div class="f f-name"><label for="pl-name">Nome playlist</label><input id="pl-name" placeholder="Es. Estate 🌴" enterkeyhint="done"></div>
+    <div>
+      <button class="btn">Salva</button>
+      <button type="button" class="btn txt" id="pl-del">Elimina playlist</button>
+    </div>
+  </form>
+</dialog>
 
-    <div class="section">
-      <div class="section-header">
-        <span class="section-title">Da Riordinare</span>
-        <div class="section-actions">
-          <button class="action-btn edit-btn" onclick="goToEdit('riordinare','page-main')"><span class="material-icons">edit</span> Modifica</button>
-          <button class="action-btn clear-btn" onclick="clearSection('riordinare')"><span class="material-icons">delete_sweep</span> Svuota</button>
-        </div>
-      </div>
-      <div class="card" id="list-riordinare"></div>
-    </div>
-  </div>
-</div>
+<dialog id="sheet-ask" aria-labelledby="ask-t">
+  <h3 id="ask-t"></h3><p id="ask-b"></p>
+  <div class="two"><button class="btn soft" data-close>Annulla</button><button class="btn warn" id="ask-ok">Svuota</button></div>
+</dialog>
 
-<!-- ===== PULIZIA AVANZATA ===== -->
-<div class="page" id="page-pulizia">
-  <div class="app">
-    <div class="header">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button class="back-btn" onclick="goTo('page-main')"><span class="material-icons">arrow_back_ios</span></button>
-        <span style="font-size:18px;font-weight:700;">🧼 Pulizia Avanzata</span>
-      </div>
-      <div class="header-actions">
-        <span class="version-badge">v4.0</span>
-        <button class="icon-btn danger" title="Svuota tutti i check" onclick="clearAll()"><span class="material-icons">layers_clear</span></button>
-        <button class="icon-btn theme-toggle"><span class="material-icons theme-icon">dark_mode</span></button>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-header">
-        <span class="section-title" style="font-size:10px;color:var(--text2);">Andando in GENERALI</span>
-        <div class="section-actions">
-          <button class="action-btn edit-btn" onclick="goToEdit('pulizia-generali','page-pulizia')"><span class="material-icons">edit</span> Modifica</button>
-          <button class="action-btn clear-btn" onclick="clearSection('pulizia-generali')"><span class="material-icons">delete_sweep</span> Svuota</button>
-        </div>
-      </div>
-      <div class="card" id="list-pulizia-generali"></div>
-    </div>
-    <div class="section">
-      <div class="section-header">
-        <span class="section-title" style="font-size:10px;color:var(--text2);">Andando in Marco Torquato → iCloud</span>
-        <div class="section-actions">
-          <button class="action-btn edit-btn" onclick="goToEdit('pulizia-icloud','page-pulizia')"><span class="material-icons">edit</span> Modifica</button>
-          <button class="action-btn clear-btn" onclick="clearSection('pulizia-icloud')"><span class="material-icons">delete_sweep</span> Svuota</button>
-        </div>
-      </div>
-      <div class="card" id="list-pulizia-icloud"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== ALTRE ===== -->
-<div class="page" id="page-altre">
-  <div class="app">
-    <div class="header">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button class="back-btn" onclick="goTo('page-main')"><span class="material-icons">arrow_back_ios</span></button>
-        <span style="font-size:18px;font-weight:700;">Altre</span>
-      </div>
-      <div class="header-actions">
-        <span class="version-badge">v4.0</span>
-        <button class="icon-btn danger" title="Svuota tutti i check" onclick="clearAll()"><span class="material-icons">layers_clear</span></button>
-        <button class="icon-btn theme-toggle"><span class="material-icons theme-icon">dark_mode</span></button>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-header">
-        <span class="section-title">Social &amp; Altro</span>
-        <div class="section-actions">
-          <button class="action-btn edit-btn" onclick="goToEdit('altre','page-altre')"><span class="material-icons">edit</span> Modifica</button>
-          <button class="action-btn clear-btn" onclick="clearSection('altre')"><span class="material-icons">delete_sweep</span> Svuota</button>
-        </div>
-      </div>
-      <div class="card" id="list-altre"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== PLAYLIST SPOTIFY ===== -->
-<div class="page" id="page-playlist-spotify">
-  <div class="app">
-    <div class="header">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button class="back-btn" onclick="goTo('page-main')"><span class="material-icons">arrow_back_ios</span></button>
-        <span style="font-size:18px;font-weight:700;">Playlist Spotify</span>
-      </div>
-      <div class="header-actions">
-        <span class="version-badge">v4.0</span>
-        <button class="icon-btn theme-toggle"><span class="material-icons theme-icon">dark_mode</span></button>
-      </div>
-    </div>
-    <span class="pl-chip spotify">🎵 Spotify</span>
-    <table class="playlist-table">
-      <thead><tr><th>Playlist</th><th>Ultimo brano aggiunto</th></tr></thead>
-      <tbody id="pt-spotify-body"></tbody>
-    </table>
-    <div class="pt-add-row">
-      <input class="pt-add-input" id="pt-spotify-add" placeholder="Nome nuova playlist...">
-      <button class="pt-add-btn" onclick="ptAddRow('spotify')"><span class="material-icons">add</span></button>
-    </div>
-    <button class="pt-save-btn" onclick="ptSave('spotify')">
-      <span class="material-icons">check_circle</span> Salva
-    </button>
-  </div>
-</div>
-
-<!-- ===== PLAYLIST SUNO ===== -->
-<div class="page" id="page-playlist-suno">
-  <div class="app">
-    <div class="header">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button class="back-btn" onclick="goTo('page-main')"><span class="material-icons">arrow_back_ios</span></button>
-        <span style="font-size:18px;font-weight:700;">Playlist SUNO</span>
-      </div>
-      <div class="header-actions">
-        <span class="version-badge">v4.0</span>
-        <button class="icon-btn theme-toggle"><span class="material-icons theme-icon">dark_mode</span></button>
-      </div>
-    </div>
-    <span class="pl-chip suno">🎶 SUNO</span>
-    <table class="playlist-table">
-      <thead><tr><th>Playlist</th><th>Ultimo brano aggiunto</th></tr></thead>
-      <tbody id="pt-suno-body"></tbody>
-    </table>
-    <div class="pt-add-row">
-      <input class="pt-add-input" id="pt-suno-add" placeholder="Nome nuova playlist...">
-      <button class="pt-add-btn" onclick="ptAddRow('suno')"><span class="material-icons">add</span></button>
-    </div>
-    <button class="pt-save-btn" onclick="ptSave('suno')">
-      <span class="material-icons">check_circle</span> Salva
-    </button>
-  </div>
-</div>
-
-<!-- ===== EDIT PAGE ===== -->
-<div class="page" id="page-edit">
-  <div class="app">
-    <div class="header">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button class="back-btn" id="edit-back-btn"><span class="material-icons">arrow_back_ios</span></button>
-        <span style="font-size:18px;font-weight:700;">✏️ Modifica lista</span>
-      </div>
-      <div class="header-actions">
-        <span class="version-badge">v4.0</span>
-        <button class="icon-btn theme-toggle"><span class="material-icons theme-icon">dark_mode</span></button>
-      </div>
-    </div>
-    <div id="edit-section-label" class="edit-section-label"></div>
-    <div class="edit-list" id="edit-list"></div>
-    <div class="add-new-row">
-      <input class="add-new-input" id="edit-add-input" placeholder="Nuova voce..."
-        onkeydown="if(event.key==='Enter')commitNewItem()">
-      <button class="add-new-btn" onclick="commitNewItem()"><span class="material-icons">add</span></button>
-    </div>
-    <button class="save-edit-btn" onclick="saveEdit()">
-      <span class="material-icons">check_circle</span> Salva modifiche
-    </button>
-  </div>
-</div>
-
-<!-- Confirm dialog -->
-<div class="overlay" id="confirm-overlay">
-  <div class="dialog">
-    <h3 id="dlg-title">Svuota sezione</h3>
-    <p id="dlg-body">Rimuovere tutti i check da questa sezione?</p>
-    <div class="dialog-actions">
-      <button class="btn btn-ghost" onclick="closeDialog()">Annulla</button>
-      <button class="btn btn-danger" id="confirm-ok">Svuota</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-const VERSION = "v7.0";
+const VERSION = "v8.1";
 
-// ── DEFAULT DATA ──────────────────────────────────────────────
+// ── DATI PREDEFINITI ──────────────────────────────────────────
 const defaultData = {
   principali:[
     {id:'p1',label:'PORTAFOGLIO + CC',style:'italic underline',checked:false,checkedAt:null},
@@ -422,107 +266,23 @@ const defaultPlaylists = {
   ],
 };
 
-// ── STATE ─────────────────────────────────────────────────────
-let state = (()=>{ try{const s=localStorage.getItem('pulizia-v4');if(s)return JSON.parse(s);}catch(e){} return JSON.parse(JSON.stringify(defaultData)); })();
-const save = ()=>localStorage.setItem('pulizia-v4',JSON.stringify(state));
+// ── STATO (stesse chiavi di prima: i dati salvati restano) ────
+const load=(k,d)=>{ try{const s=localStorage.getItem(k);if(s)return JSON.parse(s);}catch(e){} return JSON.parse(JSON.stringify(d)); };
+const store=(k,v)=>{ try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));}catch(e){} };
+let state=load('pulizia-v4',defaultData);
+let playlists=load('pulizia-pl-v4',defaultPlaylists);
+let pins=load('pulizia-pins',{p1:['',''],p2:['','']});
+const save=()=>store('pulizia-v4',state);
+const savePl=()=>store('pulizia-pl-v4',playlists);
+const PIN_IDS=['p1','p2'];
 
-let playlists = (()=>{ try{const s=localStorage.getItem('pulizia-pl-v4');if(s)return JSON.parse(s);}catch(e){} return JSON.parse(JSON.stringify(defaultPlaylists)); })();
-const savePl = ()=>localStorage.setItem('pulizia-pl-v4',JSON.stringify(playlists));
-
-// ── HELPERS ───────────────────────────────────────────────────
-const pad = n=>String(n).padStart(2,'0');
+// ── UTILITÀ ───────────────────────────────────────────────────
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const pad=n=>String(n).padStart(2,'0');
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function fmt(iso){ if(!iso)return''; const d=new Date(iso); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
 function uid(p){ return p+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,5); }
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-// ── PIN CODES (p1, p2) ───────────────────────────────────────
-const PIN_IDS = ['p1','p2'];
-let pins = (()=>{ try{const s=localStorage.getItem('pulizia-pins');if(s)return JSON.parse(s);}catch(e){} return {p1:['',''],p2:['','']}; })();
-const savePins = ()=>localStorage.setItem('pulizia-pins',JSON.stringify(pins));
-
-function buildPinWidget(itemId){
-  // returns a div.pin-widget with two 2-char inputs separated by /
-  const wrap = document.createElement('div');
-  wrap.className = 'pin-widget';
-  wrap.addEventListener('click', e=>e.stopPropagation()); // don't toggle checkbox
-
-  const vals = pins[itemId] || ['',''];
-
-  for(let i=0;i<2;i++){
-    const inp = document.createElement('input');
-    inp.type = 'text';
-    inp.inputMode = 'numeric';
-    inp.maxLength = 2;
-    inp.className = 'pin-box';
-    inp.value = vals[i];
-    inp.dataset.itemId = itemId;
-    inp.dataset.idx = i;
-
-    inp.addEventListener('focus', ()=> inp.select());
-    inp.addEventListener('input', e=>{
-      // keep only digits, max 2
-      inp.value = inp.value.replace(/\D/g,'').slice(0,2);
-      pins[itemId][i] = inp.value;
-      savePins();
-      // auto-advance to next box when 2 digits typed
-      if(inp.value.length === 2 && i === 0){
-        wrap.querySelectorAll('.pin-box')[1].focus();
-      }
-    });
-
-    inp.addEventListener('keydown', e=>{
-      // backspace on empty: go back
-      if(e.key==='Backspace' && inp.value==='' && i===1){
-        wrap.querySelectorAll('.pin-box')[0].focus();
-      }
-    });
-
-    wrap.appendChild(inp);
-
-    if(i===0){
-      const sep = document.createElement('span');
-      sep.className = 'pin-sep';
-      sep.textContent = '/';
-      wrap.appendChild(sep);
-    }
-  }
-  return wrap;
-}
-
-// ── RENDER TODO LISTS ─────────────────────────────────────────
-function renderList(key){
-  const c=document.getElementById('list-'+key); if(!c)return;
-  c.innerHTML='';
-  (state[key]||[]).forEach(item=>{
-    const row=document.createElement('div');
-    const sc=(item.style||'').split(' ').filter(Boolean).join(' ');
-    if(item.isSubLink){
-      row.className='todo-item'+(item.checked?' is-checked':'');
-      row.innerHTML=`<div class="checkbox ${item.checked?'checked':''}"><span class="material-icons">check</span></div>
-        <div class="todo-content"><div class="todo-label link-style" style="color:var(--accent);font-weight:500;">${esc(item.label)}</div>
-        <div class="checked-info">${item.checkedAt?'✓ '+fmt(item.checkedAt):''}</div></div>
-        <span class="material-icons nav-arrow">chevron_right</span>`;
-      row.addEventListener('click',e=>{
-        const x=e.clientX-row.getBoundingClientRect().left;
-        if(x<44) toggle(key,item.id); else goTo(item.subPage);
-      });
-    } else {
-      row.className='todo-item'+(item.checked?' is-checked':'');
-      row.innerHTML=`<div class="checkbox ${item.checked?'checked':''}"><span class="material-icons">check</span></div>
-        <div class="todo-content"><div class="todo-label ${sc}">${esc(item.label)}</div>
-        <div class="checked-info">${item.checkedAt?'✓ '+fmt(item.checkedAt):''}</div></div>`;
-      row.addEventListener('click',()=>toggle(key,item.id));
-      // pin widget for p1 and p2
-      if(PIN_IDS.includes(item.id)){
-        row.appendChild(buildPinWidget(item.id));
-      }
-    }
-    c.appendChild(row);
-  });
-}
-
-function renderAll(){ Object.keys(state).forEach(k=>renderList(k)); syncBadges(); }
-function syncBadges(){ document.querySelectorAll('.version-badge').forEach(el=>el.textContent=VERSION); }
+function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 // ── SUPABASE KEEPALIVE ────────────────────────────────────────
 const SUPA_PROJECTS = [
@@ -550,136 +310,233 @@ async function supaKeepalive(){
   localStorage.setItem('supa-ping-date', today);
 }
 
-// ── TOGGLE ────────────────────────────────────────────────────
-function toggle(section,id){
-  const item=state[section].find(i=>i.id===id); if(!item)return;
-  item.checked=!item.checked; item.checkedAt=item.checked?new Date().toISOString():null;
-  if(item.checked) supaKeepalive(); // ping silenzioso al primo check
-  save(); renderList(section);
-}
+// ── PAGINE ────────────────────────────────────────────────────
+const NAMES={principali:'Principali',pulizia:'Pulizia',riordinare:'Da riordinare','pulizia-generali':'In Generali','pulizia-icloud':'In Marco Torquato → iCloud',altre:'Social e altro'};
+const PL={spotify:{t:'Playlist Spotify',app:'Spotify',url:'https://open.spotify.com/'},suno:{t:'Playlist SUNO',app:'SUNO',url:'https://suno.com/'}};
+const top_=(t,back,act='')=>`<header class="top">${back?`<button class="ib back" data-go="${back}" aria-label="Indietro">${ic('back')}</button>`:''}<h1>${t}</h1>${act}</header>`;
+const resetBtn=`<button class="ib" data-clearall aria-label="Svuota tutti i check">${ic('reset')}</button>`;
+const styleBtn=`<button class="ib" data-theme-btn aria-label="Tema chiaro o scuro">${ic('moon')}</button>`;
+const sec=(k,ret,extra='')=>`<section class="section"><div class="sh"><h2>${NAMES[k]} <small id="n-${k}"></small></h2>
+  <button class="ib" data-edit="${k}" data-ret="${ret}" aria-label="Modifica ${NAMES[k]}">${ic('edit')}</button>
+  <button class="ib" data-clear="${k}" aria-label="Svuota ${NAMES[k]}">${ic('reset')}</button></div>${extra}<div class="card" id="list-${k}"></div></section>`;
+const page=(id,html,on)=>`<div class="page${on?' active':''}" id="${id}"><div class="app">${html}</div></div>`;
 
-// ── CLEAR SECTION ─────────────────────────────────────────────
-let pendingClear=null;
-function clearSection(section){
-  pendingClear=section;
-  document.getElementById('dlg-title').textContent='Svuota sezione';
-  document.getElementById('dlg-body').textContent='Rimuovere tutti i check da questa sezione?';
-  document.getElementById('confirm-overlay').classList.add('show');
-  document.getElementById('confirm-ok').onclick=()=>{
-    state[pendingClear].forEach(i=>{i.checked=false;i.checkedAt=null;});
-    save(); renderList(pendingClear); closeDialog(); showToast('Sezione svuotata');
-  };
-}
+$('#pages').innerHTML=
+  page('page-main',top_('Pulizia iPhone','',resetBtn+styleBtn)+
+    `<div class="prog"><p><span id="tot-t"></span><b id="tot-n"></b></p><div class="bar"><i id="tot-b"></i></div></div>`+
+    sec('principali','page-main')+
+    sec('pulizia','page-main',`<button class="adv" data-go="page-pulizia">${ic('phone')}<span>Pulizia avanzata</span>${ic('next')}</button>`)+
+    sec('riordinare','page-main')+`<p class="foot">${VERSION}</p>`,true)+
+  page('page-pulizia',top_('Pulizia avanzata','page-main',resetBtn+styleBtn)+sec('pulizia-generali','page-pulizia')+sec('pulizia-icloud','page-pulizia'))+
+  page('page-altre',top_('Altre','page-main',resetBtn+styleBtn)+sec('altre','page-altre'))+
+  Object.keys(PL).map(k=>page('page-playlist-'+k,top_(PL[k].t,'page-main',`<a class="open" href="${PL[k].url}" target="_blank" rel="noopener">Apri ${PL[k].app}${ic('ext')}</a>`)+
+    `<div class="prog"><p><span id="pl-${k}-t"></span><b id="pl-${k}-n"></b></p><div class="bar"><i id="pl-${k}-b"></i></div></div>
+     <div class="pls" id="pls-${k}"></div><button class="add" data-pladd="${k}">${ic('plus')}Nuova playlist</button>`)).join('')+
+  page('page-edit',top_('Modifica lista','page-main')+
+    `<div class="sh"><h2 id="edit-name"></h2></div><div class="card plain" id="edit-list"></div>
+     <form class="er new" id="edit-new"><input id="edit-add" placeholder="Nuova voce" aria-label="Nuova voce" enterkeyhint="done"><button class="ib" aria-label="Aggiungi">${ic('plus')}</button></form>
+     <button class="btn" id="edit-save" style="margin-top:16px">Salva modifiche</button>`);
 
-// ── CLEAR ALL ─────────────────────────────────────────────────
-function clearAll(){
-  document.getElementById('dlg-title').textContent='Svuota tutto';
-  document.getElementById('dlg-body').textContent='Rimuovere TUTTI i check da tutte le sezioni?';
-  document.getElementById('confirm-overlay').classList.add('show');
-  document.getElementById('confirm-ok').onclick=()=>{
-    Object.keys(state).forEach(k=>state[k].forEach(i=>{i.checked=false;i.checkedAt=null;}));
-    save(); renderAll(); closeDialog(); showToast('Tutto svuotato ✓');
-  };
-}
-
-function closeDialog(){ document.getElementById('confirm-overlay').classList.remove('show'); }
-
-// ── NAVIGATION ────────────────────────────────────────────────
 function goTo(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  $$('.page').forEach(p=>p.classList.toggle('active',p.id===id));
   window.scrollTo(0,0);
-  if(id==='page-playlist-spotify') ptRender('spotify');
-  if(id==='page-playlist-suno') ptRender('suno');
+  renderAll();
 }
 
-// ── EDIT PAGE ─────────────────────────────────────────────────
-let editSection=null, editReturn='page-main', editDraft=[];
-const NAMES={principali:'Principali',pulizia:'Pulizia',riordinare:'Da Riordinare','pulizia-generali':'Generali','pulizia-icloud':'iCloud','altre':'Altre'};
+// ── LISTE ─────────────────────────────────────────────────────
+const nDone=a=>a.filter(i=>i.checked).length;
+function subInfo(p){
+  const m=/^page-playlist-(\w+)$/.exec(p||'');
+  if(m){ const a=playlists[m[1]]||[]; return `${a.filter(r=>r.done).length} di ${a.length} a posto`; }
+  if(p==='page-altre'){ const a=state.altre||[]; return `${nDone(a)} di ${a.length} fatte`; }
+  return '';
+}
+function renderList(key){
+  const c=document.getElementById('list-'+key); if(!c)return;
+  const a=state[key]||[];
+  $('#n-'+key).textContent=`${nDone(a)}/${a.length}`;
+  c.innerHTML=a.map(it=>{
+    const box=`<span class="check">${ic('check')}</span>`, when=it.checkedAt?`<small>Fatto il ${fmt(it.checkedAt)}</small>`:'';
+    const tg=`data-toggle="${esc(key)}" data-id="${esc(it.id)}" role="checkbox" aria-checked="${!!it.checked}"`;
+    if(it.isSubLink) return `<div class="row${it.checked?' done':''}"><button class="hit solo" ${tg} aria-label="${esc(it.label)}">${box}</button>
+      <button class="go" data-go="${esc(it.subPage)}"><span class="tx"><span class="lb">${esc(it.label)}</span><small>${subInfo(it.subPage)}</small>${when}</span>${ic('next')}</button></div>`;
+    const cls=(it.style||'').split(' ').filter(s=>s==='italic'||s==='underline').join(' ');
+    const v=pins[it.id]||['',''];
+    const pin=PIN_IDS.includes(it.id)?`<div class="pin">${[0,1].map(i=>`<input inputmode="numeric" maxlength="2" value="${esc(v[i])}" data-pin="${it.id}" data-i="${i}" aria-label="${esc(it.label)}, casella ${i+1}">`).join('/')}</div>`:'';
+    return `<div class="row${it.checked?' done':''}"><button class="hit" ${tg}>${box}<span class="tx"><span class="lb ${cls}">${esc(it.label)}</span>${when}</span></button>${pin}</div>`;
+  }).join('');
+}
+function bar(pre,n,t,txt){ $(pre+'t').textContent=txt; $(pre+'n').textContent=`${n} di ${t}`; $(pre+'b').style.width=(t?n/t*100:0)+'%'; }
+function renderAll(){
+  Object.keys(state).forEach(renderList);
+  const all=Object.values(state).flat(), n=nDone(all);
+  bar('#tot-',n,all.length,all.length&&n===all.length?'Tutto pulito':'Voci completate');
+  Object.keys(PL).forEach(renderPl);
+}
+function toggle(section,id){
+  const it=state[section].find(i=>i.id===id); if(!it)return;
+  it.checked=!it.checked; it.checkedAt=it.checked?new Date().toISOString():null;
+  if(it.checked) supaKeepalive();
+  save(); renderAll();
+}
+function ask(t,b,fn){ $('#ask-t').textContent=t; $('#ask-b').textContent=b; $('#ask-ok').onclick=()=>{ $('#sheet-ask').close(); fn(); }; $('#sheet-ask').showModal(); }
+const wipe=ks=>{ ks.forEach(k=>state[k].forEach(i=>{i.checked=false;i.checkedAt=null;})); save(); renderAll(); };
 
+// ── PLAYLIST ──────────────────────────────────────────────────
+// "last" resta il testo unico di prima (brano data ✅), affiancato dai campi separati
+const compose=r=>[r.song,r.date,r.done?'✅':''].filter(Boolean).join(' ');
+function norm(r){
+  if(r.song!==undefined && compose(r)===r.last) return r;
+  let s=String(r.last||''); r.done=s.includes('✅');
+  s=s.replace(/✅/g,' ').replace(/\s+/g,' ').trim();
+  const m=/^(.+?)\s(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)$/.exec(s);
+  r.song=m?m[1]:s; r.date=m?m[2]:''; r.last=compose(r);
+  return r;
+}
+Object.values(playlists).forEach(a=>a.forEach(norm));
+
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const dStr=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+const dayAgo=n=>{ const d=new Date(); d.setDate(d.getDate()-n); return dStr(d); };
+function showDate(s){
+  if(!s) return '';
+  if(s===dayAgo(0)) return 'oggi'; if(s===dayAgo(1)) return 'ieri';
+  const [g,m,a]=s.split('/'); if(!MESI[m-1]) return s;
+  return `${+g} ${MESI[m-1]}`+(a&&+a!==new Date().getFullYear()?' '+a:'');
+}
+const EMO=/\p{Regional_Indicator}{2}|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u200D\p{Extended_Pictographic})*/u;
+function look(name){
+  const e=EMO.exec(name||''); const n=(name||'').replace(EMO,'').replace(/\s+/g,' ').trim();
+  return {cover:e?e[0]:(n[0]||'♪').toUpperCase(), name:n||name||'Senza nome'};
+}
+const HUES=[345,18,140,210,275,45,175,310];
+function renderPl(type){
+  const a=playlists[type]||[], n=a.filter(r=>r.done).length;
+  bar(`#pl-${type}-`,n,a.length,a.length&&n===a.length?'Tutte a posto':'Playlist a posto');
+  $('#pls-'+type).innerHTML=a.map((r,i)=>{ const l=look(r.name);
+    return `<article class="pl" style="--h:${HUES[i%HUES.length]}">
+      <button class="pl-main" data-pl="${type}" data-i="${i}" aria-label="Aggiorna ${esc(l.name)}"><span class="cover" aria-hidden="true">${esc(l.cover)}</span>
+        <span class="pl-t"><span class="pl-n">${esc(l.name)}</span><span class="pl-s${r.song?'':' no'}">${esc(r.song||'Nessun brano')}</span><span class="pl-d">${r.date?'Aggiunto '+esc(showDate(r.date)):'Senza data'}</span></span></button>
+      <button class="pl-ok" data-plok="${type}" data-i="${i}" aria-pressed="${!!r.done}" aria-label="${esc(l.name)} a posto"><span class="c">${ic('check')}</span>${r.done?'A posto':'Da fare'}</button>
+    </article>`; }).join('');
+}
+let cur=null; // {type,i,date,done,manual}
+function openPl(type,i){
+  const r=i<0?{name:'',song:'',date:'',done:false}:playlists[type][i];
+  cur={type,i,date:r.date,done:r.done,song0:r.song,dateTouched:false,doneTouched:false};
+  const d=$('#sheet-pl');
+  document.getElementById('page-playlist-'+type).appendChild(d); // eredita i colori della pagina
+  d.classList.toggle('is-new',i<0);
+  $('#pl-title').textContent=i<0?'Nuova playlist':look(r.name).name;
+  $('#pl-song').value=r.song; $('#pl-name').value=r.name; $('#pl-date').value='';
+  $('#pl-del').hidden=i<0; $('#pl-del').style.display=i<0?'none':'';
+  syncPl(); d.showModal();
+  const f=i<0?$('#pl-name'):$('#pl-song'); f.focus(); f.select();
+}
+function syncPl(){
+  const o=cur.date===dayAgo(0), y=cur.date===dayAgo(1);
+  $('[data-day="0"]').classList.toggle('on',o); $('[data-day="1"]').classList.toggle('on',y);
+  const other=!!cur.date&&!o&&!y; $('#chip-date').classList.toggle('on',other);
+  $('#chip-date span').textContent=other?showDate(cur.date):'Altra data';
+  $('#pl-done').setAttribute('aria-checked',!!cur.done);
+}
+$('#pl-song').addEventListener('input',e=>{ // brano nuovo → data di oggi e "a posto" in automatico
+  const r=cur.i<0?null:playlists[cur.type][cur.i], ch=e.target.value.trim()&&e.target.value.trim()!==cur.song0;
+  if(!cur.dateTouched) cur.date=ch?dayAgo(0):(r?r.date:'');
+  if(!cur.doneTouched) cur.done=ch?true:(r?r.done:false);
+  syncPl();
+});
+$$('[data-day]').forEach(b=>b.onclick=()=>{ cur.date=dayAgo(+b.dataset.day); cur.dateTouched=true; syncPl(); });
+$('#pl-date').addEventListener('change',e=>{ if(!e.target.value)return; cur.date=e.target.value.split('-').reverse().join('/'); cur.dateTouched=true; syncPl(); });
+$('#pl-done').onclick=()=>{ cur.done=!cur.done; cur.doneTouched=true; syncPl(); };
+$('#pl-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v={name:$('#pl-name').value.trim(),song:$('#pl-song').value.trim(),date:cur.date,done:cur.done};
+  if(!v.name){ $('#pl-name').focus(); return showToastIn('Manca il nome'); }
+  v.last=compose(v);
+  if(cur.i<0) playlists[cur.type].push({id:uid('pt'),...v}); else Object.assign(playlists[cur.type][cur.i],v);
+  savePl(); $('#sheet-pl').close(); renderAll(); showToast('Playlist salvata');
+});
+const showToastIn=t=>{ const i=$('#pl-name'); i.placeholder=t; };
+$('#pl-del').onclick=()=>{
+  const {type,i}=cur, [r]=playlists[type].splice(i,1);
+  savePl(); $('#sheet-pl').close(); renderAll();
+  showToast('Playlist eliminata',()=>{ playlists[type].splice(i,0,r); savePl(); renderAll(); });
+};
+
+// ── MODIFICA LISTA ────────────────────────────────────────────
+let editSection=null, editDraft=[];
 function goToEdit(key,ret){
-  editSection=key; editReturn=ret;
-  editDraft=state[key].map(i=>({...i}));
-  document.getElementById('edit-section-label').textContent=NAMES[key]||key;
-  document.getElementById('edit-back-btn').onclick=()=>goTo(editReturn);
-  document.getElementById('edit-add-input').value='';
-  renderEditList();
-  goTo('page-edit');
+  editSection=key; editDraft=state[key].map(i=>({...i}));
+  $('#edit-name').textContent=NAMES[key]||key;
+  $('#page-edit .back').dataset.go=ret; $('#edit-add').value='';
+  renderEdit(); goTo('page-edit');
 }
-function renderEditList(){
-  const c=document.getElementById('edit-list'); c.innerHTML='';
-  editDraft.forEach((item,i)=>{
-    const row=document.createElement('div');
-    row.className='edit-row';
-    row.innerHTML=`<input class="edit-input" value="${esc(item.label)}" oninput="editDraft[${i}].label=this.value" placeholder="Testo voce">
-      <button class="delete-btn" onclick="removeItem(${i})"><span class="material-icons">delete_outline</span></button>`;
-    c.appendChild(row);
-  });
+function renderEdit(){
+  $('#edit-list').innerHTML=editDraft.map((it,i)=>`<div class="er"><input value="${esc(it.label)}" data-draft="${i}" aria-label="Voce ${i+1}"><button class="ib" data-rm="${i}" aria-label="Elimina ${esc(it.label)}">${ic('trash')}</button></div>`).join('');
 }
-function removeItem(i){ editDraft.splice(i,1); renderEditList(); }
-function commitNewItem(){
-  const inp=document.getElementById('edit-add-input');
-  const t=inp.value.trim(); if(!t)return;
-  editDraft.push({id:uid(editSection),label:t,checked:false,checkedAt:null});
-  inp.value=''; renderEditList();
-  document.getElementById('edit-list').lastElementChild?.scrollIntoView({behavior:'smooth',block:'nearest'});
+function addDraft(){
+  const inp=$('#edit-add'), t=inp.value.trim(); if(!t)return;
+  editDraft.push({id:uid(editSection),label:t,checked:false,checkedAt:null}); inp.value=''; renderEdit();
 }
-function saveEdit(){
-  document.querySelectorAll('#edit-list .edit-input').forEach((inp,i)=>{ if(editDraft[i])editDraft[i].label=inp.value.trim()||editDraft[i].label; });
-  const valid=editDraft.filter(i=>i.label.trim());
-  valid.forEach(item=>{ const orig=state[editSection].find(o=>o.id===item.id); if(orig){item.checked=orig.checked;item.checkedAt=orig.checkedAt;} });
-  state[editSection]=valid; save(); renderList(editSection);
-  showToast('Lista aggiornata ✓'); goTo(editReturn);
-}
+$('#edit-new').addEventListener('submit',e=>{ e.preventDefault(); addDraft(); });
+$('#edit-save').onclick=()=>{
+  addDraft();
+  state[editSection]=editDraft.map(it=>{ const o=state[editSection].find(x=>x.id===it.id); return {...it,label:it.label.trim()||(o?o.label:'')}; }).filter(i=>i.label);
+  save(); goTo($('#page-edit .back').dataset.go); showToast('Lista aggiornata');
+};
 
-// ── PLAYLIST TABLES ───────────────────────────────────────────
-function ptRender(type){
-  const tbody=document.getElementById('pt-'+type+'-body'); if(!tbody)return;
-  tbody.innerHTML='';
-  (playlists[type]||[]).forEach((row,i)=>{
-    const tr=document.createElement('tr');
-    tr.innerHTML=`
-      <td><textarea class="pt-cell" oninput="ptResize(this);playlists['${type}'][${i}].name=this.value">${esc(row.name)}</textarea></td>
-      <td>
-        <textarea class="pt-cell" oninput="ptResize(this);playlists['${type}'][${i}].last=this.value">${esc(row.last)}</textarea>
-        <div class="pt-row-actions"><button class="pt-del" onclick="ptDel('${type}',${i})"><span class="material-icons">delete_outline</span></button></div>
-      </td>`;
-    tbody.appendChild(tr);
-  });
-  tbody.querySelectorAll('.pt-cell').forEach(ta=>ptResize(ta));
-}
-function ptResize(ta){ ta.style.height='auto'; ta.style.height=ta.scrollHeight+'px'; }
-function ptAddRow(type){
-  const inp=document.getElementById('pt-'+type+'-add');
-  playlists[type].push({id:'pt_'+Date.now(),name:inp.value.trim()||'',last:''});
-  inp.value=''; ptRender(type);
-  const rows=document.querySelectorAll('#pt-'+type+'-body tr');
-  if(rows.length) rows[rows.length-1].querySelector('.pt-cell')?.focus();
-}
-function ptDel(type,i){ playlists[type].splice(i,1); ptRender(type); }
-function ptSave(type){
-  document.querySelectorAll('#pt-'+type+'-body tr').forEach((tr,i)=>{
-    const cells=tr.querySelectorAll('.pt-cell');
-    if(playlists[type][i]){ playlists[type][i].name=cells[0]?.value||''; playlists[type][i].last=cells[1]?.value||''; }
-  });
-  savePl(); showToast('Playlist salvata ✓');
-}
-
-// ── THEME ─────────────────────────────────────────────────────
+// ── ASPETTO ───────────────────────────────────────────────────
+const root=document.documentElement;
 function setTheme(dark){
-  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
-  document.querySelectorAll('.theme-icon').forEach(el=>el.textContent=dark?'light_mode':'dark_mode');
-  localStorage.setItem('pulizia-theme',dark?'dark':'light');
+  root.dataset.theme=dark?'dark':'light';
+  $$('[data-theme-btn] use').forEach(u=>u.setAttribute('href',dark?'#i-sun':'#i-moon'));
+  $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
 }
-function toggleTheme(){ setTheme(document.documentElement.getAttribute('data-theme')!=='dark'); }
-document.querySelectorAll('.theme-toggle').forEach(b=>b.addEventListener('click',toggleTheme));
-if(localStorage.getItem('pulizia-theme')==='dark') setTheme(true);
+let savedTheme=null; try{ savedTheme=localStorage.getItem('pulizia-theme'); }catch(e){}
+setTheme(savedTheme==='dark');
 
-// ── TOAST ─────────────────────────────────────────────────────
+// ── EVENTI ────────────────────────────────────────────────────
+document.addEventListener('click',e=>{
+  if(e.target.tagName==='DIALOG'){ // tocco fuori dal pannello
+    const r=e.target.getBoundingClientRect(); if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right) e.target.close(); return;
+  }
+  const b=e.target.closest('button'); if(!b)return; const d=b.dataset;
+  if('toggle' in d) toggle(d.toggle,d.id);
+  else if('go' in d) goTo(d.go);
+  else if('edit' in d) goToEdit(d.edit,d.ret);
+  else if('rm' in d){ editDraft.splice(+d.rm,1); renderEdit(); }
+  else if('clear' in d) ask('Svuota sezione',`Togliere tutti i check da “${NAMES[d.clear]}”?`,()=>{ wipe([d.clear]); showToast('Sezione svuotata'); });
+  else if('clearall' in d) ask('Svuota tutto','Togliere i check da tutte le sezioni?',()=>{ wipe(Object.keys(state)); showToast('Tutto svuotato'); });
+  else if('themeBtn' in d){ const k=root.dataset.theme!=='dark'; setTheme(k); store('pulizia-theme',k?'dark':'light'); }
+  else if('close' in d) b.closest('dialog').close();
+  else if('pladd' in d) openPl(d.pladd,-1);
+  else if('pl' in d) openPl(d.pl,+d.i);
+  else if('plok' in d){ const r=playlists[d.plok][+d.i]; r.done=!r.done; r.last=compose(r); savePl(); renderAll(); }
+});
+document.addEventListener('input',e=>{
+  const t=e.target, d=t.dataset;
+  if('draft' in d) editDraft[+d.draft].label=t.value;
+  if('pin' in d){
+    t.value=t.value.replace(/\D/g,'').slice(0,2);
+    (pins[d.pin]=pins[d.pin]||['',''])[+d.i]=t.value; store('pulizia-pins',pins);
+    if(t.value.length===2&&d.i==='0') t.parentNode.querySelector('[data-i="1"]').focus();
+  }
+});
+document.addEventListener('focusin',e=>{ if('pin' in e.target.dataset) e.target.select(); });
+document.addEventListener('keydown',e=>{ const t=e.target; if(e.key==='Backspace'&&t.dataset?.pin&&t.dataset.i==='1'&&!t.value) t.parentNode.querySelector('[data-i="0"]').focus(); });
+if(window.visualViewport){ // pannello sopra la tastiera
+  const vv=visualViewport, f=()=>root.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px');
+  vv.addEventListener('resize',f); vv.addEventListener('scroll',f);
+}
+
 let tt;
-function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2200); }
+function showToast(msg,undo){
+  const t=$('#toast'); t.textContent=msg;
+  if(undo){ const b=document.createElement('button'); b.textContent='Annulla'; b.onclick=()=>{ t.classList.remove('show'); undo(); }; t.appendChild(b); }
+  t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),undo?5000:2200);
+}
 
-// ── INIT ──────────────────────────────────────────────────────
 renderAll();
 </script>
 </body>
