@@ -49,7 +49,7 @@
   .ib{width:44px;height:44px;display:grid;place-items:center;color:var(--text2);border-radius:50%;flex-shrink:0;}
   .ib:active{background:var(--sunken);}
   .back{margin-left:-12px;color:var(--link);}
-  .foot{text-align:center;font-size:12px;color:var(--text2);padding-top:8px;}
+  .ver{display:inline-block;vertical-align:middle;margin-left:4px;padding:3px 8px;border-radius:99px;background:var(--sunken);color:var(--text2);font-size:12px;font-weight:600;letter-spacing:0;line-height:1.2;}
 
   /* AVANZAMENTO */
   .prog{margin:4px 0 20px;}
@@ -209,7 +209,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const VERSION = "v8.1";
+const VERSION = "v8.2";
 
 // ── DATI PREDEFINITI ──────────────────────────────────────────
 const defaultData = {
@@ -322,11 +322,11 @@ const sec=(k,ret,extra='')=>`<section class="section"><div class="sh"><h2>${NAME
 const page=(id,html,on)=>`<div class="page${on?' active':''}" id="${id}"><div class="app">${html}</div></div>`;
 
 $('#pages').innerHTML=
-  page('page-main',top_('Pulizia iPhone','',resetBtn+styleBtn)+
+  page('page-main',top_(`Pulizia iPhone <small class="ver">${VERSION}</small>`,'',resetBtn+styleBtn)+
     `<div class="prog"><p><span id="tot-t"></span><b id="tot-n"></b></p><div class="bar"><i id="tot-b"></i></div></div>`+
     sec('principali','page-main')+
     sec('pulizia','page-main',`<button class="adv" data-go="page-pulizia">${ic('phone')}<span>Pulizia avanzata</span>${ic('next')}</button>`)+
-    sec('riordinare','page-main')+`<p class="foot">${VERSION}</p>`,true)+
+    sec('riordinare','page-main'),true)+
   page('page-pulizia',top_('Pulizia avanzata','page-main',resetBtn+styleBtn)+sec('pulizia-generali','page-pulizia')+sec('pulizia-icloud','page-pulizia'))+
   page('page-altre',top_('Altre','page-main',resetBtn+styleBtn)+sec('altre','page-altre'))+
   Object.keys(PL).map(k=>page('page-playlist-'+k,top_(PL[k].t,'page-main',`<a class="open" href="${PL[k].url}" target="_blank" rel="noopener">Apri ${PL[k].app}${ic('ext')}</a>`)+
